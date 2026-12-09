@@ -1,56 +1,47 @@
-# Welcome to your Expo app 👋
+# Hayyak · حيّاك
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A bilingual (Arabic/English) discovery app that helps visitors to Al Dhafra find and order from local sellers: home kitchens, family date farms, beekeepers, camp services, folk performers and small makers. Built for the Tatweer Hackathon, Edition 2, Track 2: Community.
 
-## Get started
+- **Ask in plain words** ("Emirati breakfast for 6, we're camping near Moreeb") and AI picks matching local listings, with a one-line reason in both languages.
+- **Browse categories**: Food, Farms & Dates, Experiences, Camp Services, Souvenirs.
+- **Local sellers always first**; mainstream places only appear underneath as "Also nearby", so searches are never empty.
+- **One-tap WhatsApp order** with a ready-made message. Every tap is counted.
+- **Impact screen** (`/impact`) with visitors, searches and WhatsApp taps to local sellers.
+- **Internal admin** (`/admin`): paste a seller's Instagram bio, WhatsApp message or menu and AI drafts the listing in Arabic and English for the team to check and save. Shows per-seller views and taps.
 
-1. Install dependencies
+## Stack
 
-   ```bash
-   npm install
-   ```
+| Part | Choice |
+|---|---|
+| App | Expo SDK 58, Expo Router, React Native Web (one codebase for web, iOS, Android) |
+| Backend | Expo Router API routes (`src/app/api/*+api.ts`), deployable to EAS Hosting |
+| Data | Supabase Postgres (`supabase/schema.sql`); falls back to an in-memory demo store when not configured |
+| AI | Claude (`claude-opus-5-5`) via the Anthropic SDK, structured outputs; keyword search fallback when no key is set |
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Run locally
 
 ```bash
-npm run reset-project
+npm install
+cp .env.example .env   # optional: everything works without keys using demo data + keyword search
+npx expo start --web
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Admin key in development defaults to `hayyak-dev` when `ADMIN_KEY` is unset (production requires `ADMIN_KEY`).
 
-### Other setup steps
+## Deploy (web, for judges)
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+npx expo export --platform web
+npx eas-cli@latest deploy --prod
+```
 
-## Learn more
+Set `ANTHROPIC_API_KEY`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` and `ADMIN_KEY` as EAS Hosting environment variables.
 
-To learn more about developing your project with Expo, look at the following resources:
+## Data and privacy
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- Demo listings in `src/data/seed.ts` are placeholders marked "(sample)" with a dummy WhatsApp number. They are not real sellers.
+- Only sellers who agreed to be listed are added. Tap counting stores an anonymous per-launch id, never phone numbers or names of visitors.
 
-## Join the community
+## License
 
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+MIT

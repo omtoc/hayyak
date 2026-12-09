@@ -1,98 +1,76 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Link, router } from 'expo-router';
+import { useEffect, useState } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { ListingCard } from '@/components/listing-card';
+import { SearchBox } from '@/components/search-box';
+import { Screen, T, TopBar } from '@/components/ui';
+import { C } from '@/constants/theme';
+import { CATEGORIES } from '@/data/categories';
+import type { Listing } from '@/data/types';
+import { api } from '@/lib/api';
+import { useI18n } from '@/lib/i18n';
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+const EXAMPLES = {
+  en: ['Emirati breakfast for 6, we\'re camping near Moreeb', 'Fresh rutab to take home', 'Home-cooked harees in Liwa'],
+  ar: ['فطور إماراتي لـ٦ أشخاص، مخيمين قرب مرعب', 'رطب طازج آخذه معي', 'هريس بيتي في ليوا'],
+};
+
+export default function Home() {
+  const { t, lang, pick } = useI18n();
+  const [featured, setFeatured] = useState<Listing[]>([]);
+  useEffect(() => {
+    api.listings().then((r) => setFeatured(r.listings.filter((l) => l.kind === 'local').slice(0, 4))).catch(() => {});
+  }, []);
+
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+    <Screen>
+      <TopBar />
+      <T style={styles.tagline}>{t.tagline}</T>
+      <SearchBox />
+      <View style={styles.chips}>
+        <T style={styles.label}>{t.examples}:</T>
+        {EXAMPLES[lang].map((ex) => (
+          <Pressable key={ex} style={styles.chip} onPress={() => router.push({ pathname: '/search', params: { q: ex } })}>
+            <T style={styles.chipText}>{ex}</T>
+          </Pressable>
+        ))}
+      </View>
 
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+      <T style={styles.h2}>{t.browse}</T>
+      <View style={styles.grid}>
+        {CATEGORIES.map((c) => (
+          <Link key={c.id} href={{ pathname: '/category/[id]', params: { id: c.id } }} asChild>
+            <Pressable style={StyleSheet.flatten([styles.cat, { backgroundColor: c.color }])}>
+              <T style={styles.catEmoji}>{c.emoji}</T>
+              <T style={styles.catLabel}>{pick(c.en, c.ar)}</T>
+            </Pressable>
+          </Link>
+        ))}
+      </View>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+      <T style={styles.h2}>{t.localSellers}</T>
+      {featured.map((l) => (
+        <ListingCard key={l.id} listing={l} />
+      ))}
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+      <Link href="/impact" style={styles.footerLink}>
+        <T style={{ color: C.primary, fontWeight: '600' }}>📊 {t.impact}</T>
+      </Link>
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
+  tagline: { fontSize: 18, lineHeight: 26, color: C.text },
+  h2: { fontSize: 20, fontWeight: '800', marginTop: 8 },
+  label: { color: C.muted, fontSize: 14 },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, alignItems: 'center' },
+  chip: { backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6 },
+  chipText: { fontSize: 13 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  cat: { flexGrow: 1, flexBasis: '30%', minWidth: 140, borderRadius: 16, padding: 14, gap: 4 },
+  catEmoji: { fontSize: 28, lineHeight: 34 },
+  catLabel: { fontWeight: '700' },
+  footerLink: { alignSelf: 'center', marginTop: 12 },
 });
