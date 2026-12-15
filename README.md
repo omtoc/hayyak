@@ -1,65 +1,33 @@
 # Hayyak · حيّاك
 
-A bilingual (Arabic/English) discovery app that helps visitors to Al Dhafra find and contact local businesses: restaurants and cafés, date shops and farms, beekeepers, camp supplies, caravan and tent rental, tyre repair, desert stays and tours. Built for the Tatweer Hackathon, Edition 2, Track 2: Community.
+**The festival ends. The dunes stay. The customers can too.**
 
-- **Ask in plain words** ("Emirati breakfast for 6, we're camping near Moreeb") and AI picks matching local listings, with a one-line reason in both languages.
-- **Browse categories**: Food, Farms & Dates, Experiences, Camp Services, Souvenirs.
-- **Local sellers always first**; mainstream places only appear underneath as "Also nearby", so searches are never empty.
-- **Order sheet**: pick what you want, for how many, when, and delivery or pick-up. Hayyak writes the WhatsApp message for the business in Arabic (with an English copy for English speakers). Businesses with only a landline get a Call button, and those with no number get Directions. Every WhatsApp chat and call is counted.
-- **178 real businesses** across Al Dhafra (Liwa, Tal Moreeb, Madinat Zayed, Ghayathi, Ruwais, Mirfa, Sila and the islands), with hours, prices where published, phone, website and a link to their Google Maps page (see Data below). Category pages filter by area.
-- **Swipe cards** show whether a place is open now and when it closes (UAE time), how far it is from Tal Moreeb, what kind of place it is and its typical price.
-- **Swipeable seller cards**, saved sellers with undo, and a listings copy kept on the device so the app still opens when the signal drops.
-- **Impact screen** (`/impact`) with visitors, searches and contacts (WhatsApp chats and calls) with local businesses.
-- **Internal admin** (`/admin`): paste a seller's Instagram bio, WhatsApp message or menu and AI drafts the listing in Arabic and English for the team to check and save. Shows per-listing views and contacts, and can copy the researched listings into the database.
+Every winter, hundreds of thousands of people drive into the sands of Liwa. They fill up on fuel, take a photo of the dunes, and drive home. Most of the money leaves with them.
 
-## Demo videos
+Meanwhile, just down the road, someone is grilling chicken over rice. A beekeeper is selling sidr honey. Fresh dates are coming off the palm.
 
-- [`media/hayyak-demo.mp4`](media/hayyak-demo.mp4): 84-second explainer (16:9, 60 fps, with sound).
-- [`media/hayyak-ad.mp4`](media/hayyak-ad.mp4): 20-second product ad (9:16, 60 fps, for Instagram and TikTok).
-- [`media/script.md`](media/script.md): the voiceover scripts. [`media/CREDITS.md`](media/CREDITS.md): photo, voice and sound credits.
+The visitors would love them. They just never find them.
 
-Both videos are animated films built from real screens of the production web build, which shows only freely licensed photos (see Data and privacy).
+**Hayyak** means "welcome" in Arabic. It's an app that introduces the two.
 
-## Stack
+▶️ **[Watch the film](media/hayyak-demo.mp4)** (84 seconds) · [Watch the ad](media/hayyak-ad.mp4) (20 seconds)
 
-| Part | Choice |
-|---|---|
-| App | Expo SDK 58, Expo Router, React Native Web (one codebase for web, iOS, Android) |
-| Backend | Expo Router API routes (`src/app/api/*+api.ts`), deployable to EAS Hosting |
-| Data | Supabase Postgres (`supabase/schema.sql`); falls back to an in-memory demo store when not configured |
-| AI | Claude (`claude-opus-5-5`) via the Anthropic SDK, structured outputs; keyword search fallback when no key is set |
+## How it works
 
-## Run locally
+**Look around.** Swipe through local places and see what's open, how far it is and what it costs.
 
-```bash
-npm install
-cp .env.example .env   # optional: everything works without keys using the researched listings + keyword search
-npx expo start --web
-```
+**Or just ask.** "Emirati breakfast for six, we're camping near Moreeb." Local places come first. Big chains only show up underneath.
 
-Admin key in development defaults to `hayyak-dev` when `ADMIN_KEY` is unset (production requires `ADMIN_KEY`).
+**Say hello.** Choose what you'd like, and Hayyak writes the WhatsApp message for you, in Arabic. The owner has nothing to install and no commission to pay.
 
-## Deploy (web, for judges)
+## Who it's for
 
-```bash
-npx expo export --platform web
-npx eas-cli@latest deploy --prod
-```
+The small kitchens, farms, beekeepers and camp suppliers of Al Dhafra, who already have something worth stopping for and just need to be found.
 
-Set `ANTHROPIC_API_KEY`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` and `ADMIN_KEY` as EAS Hosting environment variables. Set `EXPO_PUBLIC_SITE_URL` to the live address so links shared from the phone app open the website.
+Hayyak starts with 178 real businesses, from Liwa to Sila, in Arabic and English. Their details come from public listings, and we're now contacting the owners to confirm them. Every chat and call is counted, so we can show what visitors really bring to the people who live here.
 
-On screens 900px and wider the site shows the app as a phone beside a short introduction; the team admin (`/admin`) uses the full window.
+---
 
-## Data and privacy
+Built for the Tatweer Hackathon, Edition 2, Track 2: Community.
 
-- `src/data/seed.ts` (Liwa, Tal Moreeb, Madinat Zayed) and `src/data/seed-dhafra.ts` (the rest of Al Dhafra) hold 178 real businesses, compiled on 14 Dec 2026 from each business's public Google Maps listing (name, phone, address, opening hours, services, location) and, where it has one, its own website (products and prices).
-- Only businesses with signs of activity were kept: a customer review in the last five months, or a current website. Private farms and family camps with personal numbers were left out. Places with no published number are listed with directions only.
-- Descriptions are written by the team. No reviews or ratings were copied; each listing links to its Google Maps page.
-- Photos (`src/data/seed-photos.ts`): where a business has good photos of its own on Google Maps (marked "By owner"), the best one is stored as `owner_photo_url`. Photos posted there by reviewers belong to them and were not used. The team is asking every business for permission. Until `photo_permission` is switched on for a business (admin page), its photo shows only in development builds (`__DEV__`, or a build with `EXPO_PUBLIC_SHOW_UNCLEARED_PHOTOS=1`), and the API leaves it out of its answers in published builds. Every place also has a freely licensed photo (CC0, CC BY or CC BY-SA, from Flickr or Wikimedia Commons, found through the Openverse search) of what it offers, a different one for each place, credited on its page. That is what a published build shows until permission arrives.
-- None of these businesses has confirmed its listing yet. The app marks them "Not yet confirmed", explains where the details came from, and offers "Is this your business? Confirm, update or remove it". Mobile numbers are offered for WhatsApp with a call fallback, because a public number may not be on WhatsApp.
-- Without Supabase the app serves these listings from memory. With Supabase, run `supabase/schema.sql` (it also upgrades older databases), then use **Add researched listings** in `/admin` to copy them in.
-- Listings added through the admin come from the business itself and count as confirmed. Contact counting stores an anonymous per-launch id, never phone numbers or names of visitors.
-
-## License
-
-MIT
+[How to run it, and where the data comes from](docs/DETAILS.md) · [Video credits](media/CREDITS.md) · MIT License
