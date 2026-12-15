@@ -43,3 +43,6 @@ example
 /android
 
 .env
+
+# git bundle handed over at the start (its history is imported into main)
+*.bundle
