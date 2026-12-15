@@ -1,30 +1,30 @@
 # Hayyak · حيّاك
 
-**The festival ends. The dunes stay. The customers can too.**
+**An app that helps visitors to Al Dhafra find local businesses and order from them.**
 
-Every winter, hundreds of thousands of people drive into the sands of Liwa. They fill up on fuel, take a photo of the dunes, and drive home. Most of the money leaves with them.
+▶️ **[Watch the demo](media/hayyak-demo.mp4)** (84 seconds) · [Watch the ad](media/hayyak-ad.mp4) (20 seconds)
 
-Meanwhile, just down the road, someone is grilling chicken over rice. A beekeeper is selling sidr honey. Fresh dates are coming off the palm.
+## Why we built it
 
-The visitors would love them. They just never find them.
+Hundreds of thousands of people visit Al Dhafra every year, most of them for the Liwa festival. They need food, dates, camping supplies and places to stay. Local people sell all of these, but visitors don't know they exist, so they bring everything from the city or stop at a chain they recognise.
 
-**Hayyak** means "welcome" in Arabic. It's an app that introduces the two.
+We looked into it and researched 151 local businesses across the region. **We could find a website or Instagram page for only 22 of them.** The other 129 are very hard to discover unless you already live there.
 
-▶️ **[Watch the film](media/hayyak-demo.mp4)** (84 seconds) · [Watch the ad](media/hayyak-ad.mp4) (20 seconds)
+These businesses don't have a quality problem. They have a visibility problem. One of the region's biggest seasons happens right next to them, and many of those visitors never learn they are there.
 
-## How it works
+So we built Hayyak, which means "welcome" in Arabic.
 
-**Look around.** Swipe through local places and see what's open, how far it is and what it costs.
+## What it does
 
-**Or just ask.** "Emirati breakfast for six, we're camping near Moreeb." Local places come first. Big chains only show up underneath.
+1. **Find.** See local businesses near you, whether they're open now, how far away they are and what they cost. Or just ask: "Emirati breakfast for six, we're camping near Moreeb."
+2. **Order.** Choose what you want, and Hayyak writes the WhatsApp message to the owner in Arabic, so language isn't a barrier.
+3. **Come back.** Save the places you liked and contact them again after the festival is over.
 
-**Say hello.** Choose what you'd like, and Hayyak writes the WhatsApp message for you, in Arabic. The owner has nothing to install and no commission to pay.
+Local businesses always appear before big chains. Owners don't need to install anything, learn anything or pay a commission. They just receive a WhatsApp message or a call from a new customer.
 
-## Who it's for
+## Where we are now
 
-The small kitchens, farms, beekeepers and camp suppliers of Al Dhafra, who already have something worth stopping for and just need to be found.
-
-Hayyak starts with 178 real businesses, from Liwa to Sila, in Arabic and English. Their details come from public listings, and we're now contacting the owners to confirm them. Every chat and call is counted, so we can show what visitors really bring to the people who live here.
+The app works in Arabic and English and lists 178 real places: the 151 local businesses, plus hotels, chains and attractions nearby. The details come from public listings, and the next step is confirming them with the owners. The app counts every chat and call, so we can measure whether it really brings them customers.
 
 ---
 
