@@ -20,7 +20,14 @@ So we built Hayyak, which means "welcome" in Arabic.
 2. **Order.** Choose what you want, and Hayyak writes the WhatsApp message to the owner in Arabic, so language isn't a barrier.
 3. **Come back.** Save the places you liked and contact them again after the festival is over.
 
-Local businesses always appear before big chains. Owners don't need to install anything, learn anything or pay a commission. They just receive a WhatsApp message or a call from a new customer.
+## What it means for the community
+
+Visitors already come to Al Dhafra. Hayyak helps the people who live here earn from it.
+
+- **Who benefits:** local business owners, especially the family kitchens, date farms, beekeepers and small shops that are hard to find online. They always appear before big chains.
+- **What they get:** new customers, through the WhatsApp and phone calls they already use. Nothing to install and no commission to pay.
+- **Why it lasts:** visitors leave with a saved contact, not just a memory, so they can order again after the festival ends.
+- **Who it reaches:** the whole region, from Liwa to Sila, not only the festival grounds.
 
 ## Where we are now
 
