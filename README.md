@@ -14,11 +14,11 @@ A bilingual (Arabic/English) discovery app that helps visitors to Al Dhafra find
 
 ## Demo videos
 
-- [`media/hayyak-demo.mp4`](media/hayyak-demo.mp4): 80-second explainer (16:9) recorded from the real app.
+- [`media/hayyak-demo.mp4`](media/hayyak-demo.mp4): 84-second explainer (16:9, 60 fps, with sound).
 - [`media/hayyak-ad.mp4`](media/hayyak-ad.mp4): 20-second product ad (9:16, for Instagram and TikTok).
-- [`media/script.md`](media/script.md): the voiceover scripts. The demo's voiceover is generated with ElevenLabs.
+- [`media/script.md`](media/script.md): the voiceover scripts. [`media/CREDITS.md`](media/CREDITS.md): photo, voice and sound credits.
 
-The footage is screen-recorded from the production web build at 60 fps, which shows only freely licensed photos (see Data and privacy).
+The demo is an animated film built from real screens of the production web build, which shows only freely licensed photos (see Data and privacy).
 
 ## Stack
 
