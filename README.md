@@ -2,7 +2,7 @@
 
 **An app that helps visitors to Al Dhafra find local businesses and order from them.**
 
-▶️ **[Watch the demo](media/hayyak-demo.mp4)** (84 seconds) · [Watch the ad](media/hayyak-ad.mp4) (20 seconds)
+▶️ **[Watch the demo on YouTube](https://youtu.be/DNMkoZtOC6A)** (84 seconds) · [Watch the ad](media/hayyak-ad.mp4) (20 seconds)
 
 ## Why we built it
 
