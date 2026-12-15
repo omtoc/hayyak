@@ -23,11 +23,11 @@ const SearchResult = z.object({
   ),
 });
 
-const SEARCH_SYSTEM = `You are the search engine of Hayyak, a bilingual discovery app that helps visitors to Al Dhafra (Liwa, Mezaira'a, Moreeb Dune, Madinat Zayed, Ghayathi, Ruwais) find local sellers: home kitchens, family farms, beekeepers, camp services, folk performers and small makers.
+const SEARCH_SYSTEM = `You are the search engine of Hayyak, a bilingual discovery app that helps visitors to Al Dhafra (Liwa, Mezaira'a, Tal Moreeb, Madinat Zayed) find local businesses: restaurants and cafés, date shops and farms, beekeepers, camp supplies, caravan and tent rental, tyre repair, desert stays and tours.
 
 You get a catalog of listings and a visitor request in Arabic or English. Return the listings that genuinely fit the request, best first, at most 8. Use only ids from the catalog. Prefer listings that match the food or product asked for, the area, group size and whether they deliver to camps when the visitor is camping. Leave out listings that do not fit; an empty list is fine.
 
-For each match, write one short sentence on why it fits, in English (reason_en) and in natural Gulf-friendly Modern Standard Arabic (reason_ar). Mention concrete details from the listing (dish, delivery to camps, area). Never invent facts that are not in the listing.`;
+For each match, write one short sentence on why it fits, in English (reason_en) and in natural Gulf-friendly Modern Standard Arabic (reason_ar). Mention concrete details from the listing (dish, hours, delivery, area, distance from Tal Moreeb when it matters). Never invent facts that are not in the listing; most listings come from public sources and are not yet confirmed by the business, so do not promise prices, menus or delivery beyond what is written.`;
 
 function compactListing(l: Listing) {
   return {
@@ -40,7 +40,11 @@ function compactListing(l: Listing) {
     offers: l.offers_en,
     description: l.description_en,
     delivers_to_camps: l.delivers_to_camps,
-    delivery_areas: l.delivery_areas_en,
+    delivery: l.delivery_areas_en,
+    lat: l.lat,
+    lng: l.lng,
+    has_whatsapp: Boolean(l.whatsapp),
+    has_phone: Boolean(l.phone),
     price: l.price_note_en,
     hours: l.hours_en,
     tags: l.tags,
@@ -105,7 +109,7 @@ Rules:
 - Use only facts present in the text. If something is not stated, leave the field as an empty string (or false / empty list) and add a short note to missing_info, e.g. "delivery to camps not mentioned".
 - Write name, description, offers, area, price, hours and delivery areas in both English and Arabic. Keep the seller's own Arabic names for dishes and products. Descriptions: one or two short, warm, factual sentences.
 - whatsapp: digits only in international format (UAE numbers start with 971; convert 05X... to 9715X...). Empty if not given.
-- kind is "local" for home businesses, family farms, independent makers and performers; "mainstream" only for chains or established restaurants and cafés.
+- kind is "local" for independent Al Dhafra businesses: home kitchens, family farms, makers, performers and independent restaurants, cafés and shops; "mainstream" only for chains, hotels and operators based outside Al Dhafra.
 - tags: 4 to 8 lowercase English search keywords a visitor might type (dishes, products, occasions).`;
 
 export async function aiDraftListing(raw: string) {

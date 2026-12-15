@@ -1,6 +1,6 @@
 import type { Listing } from '@/data/types';
 
-const STOP = new Set(['the', 'a', 'an', 'for', 'in', 'to', 'we', 'are', 'near', 'of', 'and', 'with', 'some', 'i', 'want', 'me', 'my', 'our', 'في', 'من', 'على', 'الى', 'إلى', 'و']);
+const STOP = new Set(['the', 'a', 'an', 'for', 'in', 'to', 'we', 'are', 'near', 'of', 'and', 'with', 'some', 'i', 'want', 'me', 'my', 'our', 'at', 'as', 'on', 'by', 'is', 'it', 'or', 'from', 'people', 'في', 'من', 'على', 'الى', 'إلى', 'و', 'مع']);
 
 /** Fallback ranking when no AI key is configured: simple token overlap. */
 export function keywordSearch(query: string, listings: Listing[]): Listing[] {

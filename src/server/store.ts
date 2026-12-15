@@ -5,8 +5,8 @@ import type { Listing, ListingDraft, StatsResponse, TrackEvent } from '@/data/ty
 
 /**
  * Data access. Uses Supabase when SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are set,
- * otherwise an in-memory store seeded with demo listings (good for local dev only:
- * data resets when the server restarts).
+ * otherwise an in-memory store seeded with the researched listings in src/data/seed.ts
+ * (good for local dev and demos: edits and counts reset when the server restarts).
  */
 export interface Store {
   listListings(opts?: { includeInactive?: boolean }): Promise<Listing[]>;
@@ -42,7 +42,8 @@ function computeStats(listings: Listing[], events: StoredEvent[]): StatsResponse
     if (!e.listing_id) continue;
     const row = per.get(e.listing_id) ?? { views: 0, whatsapp_taps: 0 };
     if (e.type === 'listing_view') row.views++;
-    if (e.type === 'whatsapp_tap') {
+    // A contact is a WhatsApp chat or a phone call started from the app.
+    if (e.type === 'whatsapp_tap' || e.type === 'call_tap') {
       row.whatsapp_taps++;
       taps++;
       if (byId.get(e.listing_id)?.kind === 'local') localTaps++;
@@ -67,10 +68,12 @@ function computeStats(listings: Listing[], events: StoredEvent[]): StatsResponse
 }
 
 class MemoryStore implements Store {
-  private g = globalThis as unknown as { __hayyak?: { listings: Listing[]; events: StoredEvent[] } };
+  private g = globalThis as unknown as { __hayyak?: { seed: Listing[]; listings: Listing[]; events: StoredEvent[] } };
   private get db() {
-    this.g.__hayyak ??= { listings: [...SEED_LISTINGS], events: [] };
-    return this.g.__hayyak;
+    const held = this.g.__hayyak;
+    // The dev server keeps this object between reloads; when seed.ts changes, start again from the new listings (counts are kept).
+    if (!held || held.seed !== SEED_LISTINGS) this.g.__hayyak = { seed: SEED_LISTINGS, listings: [...SEED_LISTINGS], events: held?.events ?? [] };
+    return this.g.__hayyak!;
   }
   async listListings(opts?: { includeInactive?: boolean }) {
     return this.db.listings.filter((l) => opts?.includeInactive || l.active);

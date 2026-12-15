@@ -1,6 +1,7 @@
 import type { SearchHit, SearchResponse } from '@/data/types';
 import { aiEnabled, aiSearch } from '@/server/ai';
 import { keywordSearch } from '@/server/keyword-search';
+import { publicListing } from '@/server/public';
 import { getStore } from '@/server/store';
 
 export async function POST(request: Request) {
@@ -35,5 +36,6 @@ export async function POST(request: Request) {
   if (!local.length && !alsoNearby.length) {
     alsoNearby = listings.filter((l) => l.kind === 'mainstream').slice(0, 3).map((listing) => ({ listing }));
   }
-  return Response.json({ mode, local, alsoNearby } satisfies SearchResponse);
+  const out = (h: SearchHit) => ({ ...h, listing: publicListing(h.listing) });
+  return Response.json({ mode, local: local.map(out), alsoNearby: alsoNearby.map(out) } satisfies SearchResponse);
 }

@@ -1,7 +1,7 @@
 import type { EventType, TrackEvent } from '@/data/types';
 import { getStore } from '@/server/store';
 
-const TYPES: EventType[] = ['whatsapp_tap', 'listing_view', 'search', 'update_request_tap', 'visit'];
+const TYPES: EventType[] = ['whatsapp_tap', 'call_tap', 'listing_view', 'search', 'update_request_tap', 'visit'];
 
 export async function POST(request: Request) {
   const body = (await request.json()) as Partial<TrackEvent>;

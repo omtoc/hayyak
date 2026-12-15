@@ -10,8 +10,12 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   if (!isAdmin(request)) return unauthorized();
   const body = (await request.json()) as ListingDraft & { id?: string };
-  if (!body.name_en || !body.name_ar || !body.category || !/^\d{8,15}$/.test(body.whatsapp ?? '')) {
-    return Response.json({ error: 'name (EN and AR), category and a WhatsApp number (digits only) are required' }, { status: 400 });
+  const digits = (v?: string) => !v || /^\d{8,15}$/.test(v);
+  if (!body.name_en || !body.name_ar || !body.category) {
+    return Response.json({ error: 'Name (EN and AR) and category are required' }, { status: 400 });
+  }
+  if (!digits(body.whatsapp) || !digits(body.phone)) {
+    return Response.json({ error: 'WhatsApp and phone must be digits only in international format, e.g. 9715XXXXXXXX' }, { status: 400 });
   }
   const listing = await getStore().upsertListing(body);
   return Response.json({ listing });
