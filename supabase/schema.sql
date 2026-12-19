@@ -75,3 +75,21 @@ alter table public.listings add column if not exists photo_permission boolean no
 alter table public.events drop constraint if exists events_type_check;
 alter table public.events add constraint events_type_check
   check (type in ('whatsapp_tap', 'call_tap', 'listing_view', 'search', 'update_request_tap', 'visit'));
+
+-- People who asked to hear when Hayyak opens (the waitlist page in docs/). Anyone may add themselves
+-- with the public key; nobody can read the list through the public API, only the team.
+create table if not exists public.waitlist (
+  id uuid primary key default gen_random_uuid(),
+  contact text not null check (char_length(contact) between 5 and 120),
+  name text check (name is null or char_length(name) <= 80),
+  role text not null default 'visitor' check (role in ('visitor', 'business')),
+  business_name text check (business_name is null or char_length(business_name) <= 120),
+  lang text check (lang is null or lang in ('en', 'ar')),
+  source text check (source is null or char_length(source) <= 40),
+  created_at timestamptz not null default now()
+);
+create unique index if not exists waitlist_contact_key on public.waitlist (lower(contact));
+alter table public.waitlist enable row level security;
+grant insert on public.waitlist to anon;
+drop policy if exists "Anyone can join the waitlist" on public.waitlist;
+create policy "Anyone can join the waitlist" on public.waitlist for insert to anon with check (true);

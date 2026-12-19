@@ -2,7 +2,7 @@
 
 **An app that helps visitors to Al Dhafra find local businesses and order from them.**
 
-▶️ **[Watch the demo on YouTube](https://youtu.be/DNMkoZtOC6A)** (84 seconds)
+▶️ **[Watch the demo on YouTube](https://youtu.be/DNMkoZtOC6A)** (84 seconds) · **[Join the waitlist](https://omtoc.github.io/hayyak/)**
 
 ## Why we built it
 
@@ -17,7 +17,7 @@ So we built Hayyak, which means "welcome" in Arabic.
 ## What it does
 
 1. **Find.** See local businesses near you, whether they're open now, how far away they are and what they cost. Or just ask: "Emirati breakfast for six, we're camping near Moreeb."
-2. **Order.** Choose what you want, and Hayyak writes the WhatsApp message to the owner in Arabic, so language isn't a barrier.
+2. **Order.** Choose what you want, and Hayyak writes the WhatsApp message for you in multiple languages, so the owner understands exactly what you asked for.
 3. **Come back.** Save the places you liked and contact them again after the festival is over.
 
 ## What it means for the community
