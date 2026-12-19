@@ -2,6 +2,8 @@
 
 Tatweer Hackathon, Edition 2 · Track 2: Community
 
+**Web demo: https://hayyak-dhafra.expo.app/** (open it on a phone for the best view; the full experience is the native mobile app, see [Run it](#run-it))
+
 Hayyak ("welcome") is a bilingual app that helps visitors to Al Dhafra find local businesses and order from them over WhatsApp. This page gathers what you need to check it: what to open, how it works, how to run it, what is new, and which parts are real.
 
 ## Where to look
@@ -77,7 +79,9 @@ The database has three tables, defined in [`supabase/schema.sql`](supabase/schem
 
 ## Run it
 
-You need Node.js. No keys are required.
+**Quickest: open the web demo at https://hayyak-dhafra.expo.app/.** Nothing to install. It is the same app in a browser, connected to our database and the AI.
+
+**To run it yourself** you need Node.js. No keys are required.
 
 ```bash
 git clone https://github.com/omtoc/hayyak.git
@@ -86,7 +90,15 @@ npm install
 npx expo start --web
 ```
 
-Then open http://localhost:8081. On a wide screen the app appears as a phone beside a short introduction.
+Then open http://localhost:8081. On a wide screen the app appears inside a phone frame.
+
+**To run the native mobile app**, which is the real experience, start it without `--web` and open it on a phone or simulator:
+
+```bash
+npx expo start
+```
+
+Scan the QR code with the Expo Go app on your phone (on the same Wi-Fi), or press `i` for the iOS Simulator or `a` for an Android emulator.
 
 Things to try:
 
