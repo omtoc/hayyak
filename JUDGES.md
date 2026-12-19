@@ -79,13 +79,11 @@ The database has three tables, defined in [`supabase/schema.sql`](supabase/schem
 
 ## Run it
 
-**Please use the native mobile app.** Hayyak is built for phones, and the native app is the experience we want you to judge. The web demo at https://hayyak-dhafra.expo.app/ is only a quick preview.
+**Please download the Expo Go app on your phone first, and judge Hayyak as the native mobile app.** Hayyak is built for phones. The native app is the real experience, and it takes about two minutes to start.
 
-You need:
-
-- **Node.js** on your computer.
-- **The Expo Go app on your phone** (free on the App Store and Google Play). It is required to open the app.
-- Your phone and computer on the same Wi-Fi.
+1. **Download Expo Go** on your phone (free on the App Store and Google Play). It is required to open the app.
+2. Make sure you have **Node.js** on your computer, and that your phone and computer are on the same Wi-Fi.
+3. Run these commands:
 
 ```bash
 git clone https://github.com/omtoc/hayyak.git
@@ -94,9 +92,9 @@ npm install
 npx expo start
 ```
 
-Scan the QR code it shows: with the Camera app on iPhone, or inside Expo Go on Android. The app opens in Expo Go.
+4. **Scan the QR code** it shows: with the Camera app on iPhone, or inside Expo Go on Android. Hayyak opens on your phone.
 
-> **AI search does not work without an Anthropic API key.** The key is a server secret, so it is not in this repository. Without it, the Ask screen falls back to plain keyword search. To turn the AI on, copy `.env.example` to `.env`, set `ANTHROPIC_API_KEY=` to your own key, and restart `npx expo start`. The web demo above already has the AI switched on.
+> **AI search does not work without an Anthropic API key.** The key is a server secret, so it is not in this repository. Without it, the Ask screen falls back to plain keyword search. To turn the AI on, copy `.env.example` to `.env`, set `ANTHROPIC_API_KEY=` to your own key, and restart `npx expo start`.
 
 Things to try:
 
@@ -104,6 +102,8 @@ Things to try:
 - Open a listing, tap **Order**, choose items and see the WhatsApp message it writes.
 - Switch the language to Arabic. The whole app turns right-to-left.
 - Open **Impact** after a few searches and taps to see them counted.
+
+The web demo is a limited preview for when you cannot run the app. Please do not judge Hayyak by it.
 
 The app runs without any keys, using the 178 listings built into the code. To use a real database as well, set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in `.env` after running `supabase/schema.sql` in your Supabase project. Deployment steps are in [docs/DETAILS.md](docs/DETAILS.md).
 
