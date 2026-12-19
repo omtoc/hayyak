@@ -128,7 +128,7 @@ Built with Expo SDK 58, Expo Router, React Native Web, Supabase Postgres and Cla
 Between now and the final event we plan to:
 
 - **Run an awareness campaign** to bring visitors onto the waitlist at https://hayyak.one/, using the social videos in [`media/social/`](media/social).
-- **Publish Hayyak on the App Store and Google Play**, so visitors can install it before they travel.
+- **Publish Hayyak on the App Store and Google Play**, so visitors can install it before they travel. We already have developer accounts for both stores, and we expect to have the app on the App Store before the event.
 - **Confirm listings with the owners**, starting with the businesses nearest the festival.
 
 ## How we built it
