@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0}html,body{width:1080px;height:1080px;overflow:hidden}
+.bg{position:absolute;inset:0}
+.dark{background:radial-gradient(circle at 50% 42%,#3d2338 0%,#24161f 42%,#15100f 100%)}
+.light{background:radial-gradient(circle at 50% 40%,#fbf6ef 0%,#F3EEE7 55%,#e9e0d4 100%)}
+.halo{position:absolute;left:50%;top:50%;width:1000px;height:1000px;translate:-50% -50%;border-radius:50%}
+.dark .halo{background:radial-gradient(closest-side,rgba(247,140,90,.5),rgba(232,103,126,.18) 55%,rgba(232,103,126,0))}
+.light .halo{background:radial-gradient(closest-side,rgba(247,166,78,.38),rgba(232,103,126,.12) 55%,rgba(243,238,231,0))}
+.shadow{position:absolute;left:50%;top:50%;width:660px;height:140px;translate:-50% 290px;border-radius:50%;background:radial-gradient(closest-side,rgba(110,40,40,.35),rgba(110,40,40,0));filter:blur(10px)}
+.dark .shadow{display:none}
+svg{position:absolute;left:50%;top:50%;translate:-50% -50%}
+</style></head><body><div class="bg" id="bg"><div class="halo"></div><div class="shadow"></div>
+<svg width="860" height="860" viewBox="0 0 48 48">
+ <defs><radialGradient id="g" cx="35%" cy="30%" r="80%">
+  <stop offset="0" stop-color="#FFE2B0"/><stop offset="0.35" stop-color="#F7A64E"/><stop offset="0.7" stop-color="#F07F5E"/><stop offset="1" stop-color="#C9466E"/>
+ </radialGradient></defs>
+ <circle cx="24" cy="24" r="21" fill="url(#g)"/>
+ <path d="M9 27c6 5 15 6 22 2s10-10 9-15c3 4 4 9 3 13-2 9-10 15-19 15S8 36 6 28z" fill="#FFFFFF" opacity="0.16"/>
+ <ellipse cx="17" cy="14" rx="2.6" ry="4.2" transform="rotate(-30 17 14)" fill="#FFFFFF" opacity="0.55"/>
+</svg></div>
+<script>document.getElementById('bg').className='bg '+(location.hash.slice(1)||'dark')</script>
+</body></html>
