@@ -2,7 +2,7 @@
 
 **An app that helps visitors to Al Dhafra find local businesses and order from them.**
 
-▶️ **[Watch the demo on YouTube](https://youtu.be/DNMkoZtOC6A)** (84 seconds) · **[Join the waitlist](https://omtoc.github.io/hayyak/)**
+▶️ **[Watch the demo on YouTube](https://youtu.be/DNMkoZtOC6A)** (84 seconds) · **[Join the waitlist](https://hayyak.one/)**
 
 ## Why we built it
 

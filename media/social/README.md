@@ -4,11 +4,11 @@ Five versions of one 15-second video (1080×1920, 60 fps), with voiceover and mu
 
 | File | Hook | Link for its ad |
 |---|---|---|
-| `hayyak-hook1.mp4` | Going to Liwa this month? Save this. | https://omtoc.github.io/hayyak/?h=1 |
-| `hayyak-hook2.mp4` | POV: you drove all the way to Liwa… and ate at the petrol station. | https://omtoc.github.io/hayyak/?h=2 |
-| `hayyak-hook3.mp4` | Don't pack food for Liwa. The locals cook it better. | https://omtoc.github.io/hayyak/?h=3 |
-| `hayyak-hook4.mp4` | Did you know? Liwa has hundreds of local businesses. Most of them aren't online. | https://omtoc.github.io/hayyak/?h=4 |
-| `hayyak-hook5.mp4` | It's midnight in Liwa… and you want karak. | https://omtoc.github.io/hayyak/?h=5 |
+| `hayyak-hook1.mp4` | Going to Liwa this month? Save this. | https://hayyak.one/?h=1 |
+| `hayyak-hook2.mp4` | POV: you drove all the way to Liwa… and ate at the petrol station. | https://hayyak.one/?h=2 |
+| `hayyak-hook3.mp4` | Don't pack food for Liwa. The locals cook it better. | https://hayyak.one/?h=3 |
+| `hayyak-hook4.mp4` | Did you know? Liwa has hundreds of local businesses. Most of them aren't online. | https://hayyak.one/?h=4 |
+| `hayyak-hook5.mp4` | It's midnight in Liwa… and you want karak. | https://hayyak.one/?h=5 |
 
 The `?h=` number is saved with each sign-up, so you can see which hook brings people in. In Supabase, open the SQL editor and run:
 
