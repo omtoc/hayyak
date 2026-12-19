@@ -37,4 +37,4 @@ The app works in Arabic and English and lists 178 real places: the 151 local bus
 
 Built for the Tatweer Hackathon, Edition 2, Track 2: Community.
 
-[How to run it, and where the data comes from](docs/DETAILS.md) · [Video credits](media/CREDITS.md) · MIT License
+**[Notes for the judges](JUDGES.md)** · [How to run it, and where the data comes from](docs/DETAILS.md) · [Video credits](media/CREDITS.md) · MIT License
