@@ -4,6 +4,8 @@
 
 ▶️ **[Watch the demo on YouTube](https://youtu.be/DNMkoZtOC6A)** (84 seconds) · **[Try the web demo](https://hayyak-dhafra.expo.app/)** · **[Join the waitlist](https://hayyak.one/)**
 
+> **Trying it:** Hayyak is a native mobile app, and that is how we'd like you to use it. It runs on your phone through the free **Expo Go** app; see [Run it](JUDGES.md#run-it). The web demo is a quick preview only. **AI search does not work without an Anthropic API key** when you run the code yourself.
+
 ## Why we built it
 
 Hundreds of thousands of people visit Al Dhafra every year, most of them for the Liwa festival. They need food, dates, camping supplies and places to stay. Local people sell all of these, but visitors don't know they exist, so they bring everything from the city or stop at a chain they recognise.

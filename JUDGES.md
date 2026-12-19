@@ -2,7 +2,7 @@
 
 Tatweer Hackathon, Edition 2 · Track 2: Community
 
-**Web demo: https://hayyak-dhafra.expo.app/** (open it on a phone for the best view; the full experience is the native mobile app, see [Run it](#run-it))
+**Web demo: https://hayyak-dhafra.expo.app/** (a quick preview only; we strongly prefer that you use the native mobile app through Expo Go, see [Run it](#run-it))
 
 Hayyak ("welcome") is a bilingual app that helps visitors to Al Dhafra find local businesses and order from them over WhatsApp. This page gathers what you need to check it: what to open, how it works, how to run it, what is new, and which parts are real.
 
@@ -12,7 +12,7 @@ Hayyak ("welcome") is a bilingual app that helps visitors to Al Dhafra find loca
 |---|---|
 | Demo video (84 seconds) | https://youtu.be/DNMkoZtOC6A, also in the repo as [`media/hayyak-demo.mp4`](media/hayyak-demo.mp4) |
 | Waitlist page (live) | https://hayyak.one/ |
-| **The app, live** | **https://hayyak-dhafra.expo.app/** This is a web demo of the mobile app, connected to our database and to the AI. For the full experience open it on a phone, or run the native app from this repository, see [Run it](#run-it). |
+| **The app, live** | **https://hayyak-dhafra.expo.app/** This is a web demo of the mobile app, connected to our database and to the AI. We strongly prefer that you run the native app with Expo Go, see [Run it](#run-it). |
 | Why we built it | [README.md](README.md) |
 | Full technical details and data sources | [docs/DETAILS.md](docs/DETAILS.md) |
 | Photo, voice and sound credits | [media/CREDITS.md](media/CREDITS.md) |
@@ -41,7 +41,7 @@ We want this to be easy to judge at face value, so here is the plain status as o
 - **No orders have gone through Hayyak yet.** The Impact screen starts from zero. We chose not to fill it with sample numbers.
 - **The live site is a web demo.** Hayyak is built as a mobile app; the website shows it inside a phone frame so it is quick to try. It reads the 178 listings from our Supabase database and records searches and contacts there.
 - **Running it yourself without keys** serves the 178 listings from memory, and counts reset when the server restarts. With Supabase keys it reads and writes a real database.
-- **Running the AI locally needs your own Anthropic API key.** The key is a server secret, so it is not in the repository. Without one, the Ask screen still works using keyword search, and the response says which was used (`"mode": "ai"` or `"mode": "keyword"`). The AI admin tool that drafts a listing from pasted text needs the key too.
+- **AI search does not work without an Anthropic API key.** Running the app yourself needs your own key. The key is a server secret, so it is not in the repository. Without one, the Ask screen still works using keyword search, and the response says which was used (`"mode": "ai"` or `"mode": "keyword"`). The AI admin tool that drafts a listing from pasted text needs the key too.
 - **WhatsApp is offered for every published mobile number.** Some of those numbers may not be on WhatsApp. The order sheet offers "Call instead" with the number for that case, and landline-only businesses get a Call button.
 - **The demo video and social videos** are animated films built from real app screens, with a generated voiceover (ElevenLabs).
 - **No partnership is claimed.** We have not yet had a business or organisation confirm a collaboration.
@@ -79,26 +79,24 @@ The database has three tables, defined in [`supabase/schema.sql`](supabase/schem
 
 ## Run it
 
-**Quickest: open the web demo at https://hayyak-dhafra.expo.app/.** Nothing to install. It is the same app in a browser, connected to our database and the AI.
+**Please use the native mobile app.** Hayyak is built for phones, and the native app is the experience we want you to judge. The web demo at https://hayyak-dhafra.expo.app/ is only a quick preview.
 
-**To run it yourself** you need Node.js. No keys are required.
+You need:
+
+- **Node.js** on your computer.
+- **The Expo Go app on your phone** (free on the App Store and Google Play). It is required to open the app.
+- Your phone and computer on the same Wi-Fi.
 
 ```bash
 git clone https://github.com/omtoc/hayyak.git
 cd hayyak
 npm install
-npx expo start --web
-```
-
-Then open http://localhost:8081. On a wide screen the app appears inside a phone frame.
-
-**To run the native mobile app**, which is the real experience, start it without `--web` and open it on a phone or simulator:
-
-```bash
 npx expo start
 ```
 
-Scan the QR code with the Expo Go app on your phone (on the same Wi-Fi), or press `i` for the iOS Simulator or `a` for an Android emulator.
+Scan the QR code it shows: with the Camera app on iPhone, or inside Expo Go on Android. The app opens in Expo Go.
+
+> **AI search does not work without an Anthropic API key.** The key is a server secret, so it is not in this repository. Without it, the Ask screen falls back to plain keyword search. To turn the AI on, copy `.env.example` to `.env`, set `ANTHROPIC_API_KEY=` to your own key, and restart `npx expo start`. The web demo above already has the AI switched on.
 
 Things to try:
 
@@ -106,9 +104,8 @@ Things to try:
 - Open a listing, tap **Order**, choose items and see the WhatsApp message it writes.
 - Switch the language to Arabic. The whole app turns right-to-left.
 - Open **Impact** after a few searches and taps to see them counted.
-- Open `/admin` (the key is `hayyak-dev` when running locally) to see per-listing views and contacts.
 
-To turn on AI search and the real database, copy `.env.example` to `.env` and fill in `ANTHROPIC_API_KEY`, `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. Run `supabase/schema.sql` in your Supabase project first. Deployment steps are in [docs/DETAILS.md](docs/DETAILS.md).
+The app runs without any keys, using the 178 listings built into the code. To use a real database as well, set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in `.env` after running `supabase/schema.sql` in your Supabase project. Deployment steps are in [docs/DETAILS.md](docs/DETAILS.md).
 
 ### Where the code is
 
