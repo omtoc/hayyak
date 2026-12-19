@@ -10,7 +10,7 @@ Hayyak ("welcome") is a bilingual app that helps visitors to Al Dhafra find loca
 |---|---|
 | Demo video (84 seconds) | https://youtu.be/DNMkoZtOC6A, also in the repo as [`media/hayyak-demo.mp4`](media/hayyak-demo.mp4) |
 | Waitlist page (live) | https://hayyak.one/ |
-| The app | Run it from this repository in about two minutes, see [Run it](#run-it). It needs no keys or accounts. |
+| **The app, live** | **https://hayyak-dhafra.expo.app/** This is a web demo of the mobile app, connected to our database and to the AI. For the full experience open it on a phone, or run the native app from this repository, see [Run it](#run-it). |
 | Why we built it | [README.md](README.md) |
 | Full technical details and data sources | [docs/DETAILS.md](docs/DETAILS.md) |
 | Photo, voice and sound credits | [media/CREDITS.md](media/CREDITS.md) |
@@ -27,7 +27,7 @@ We want this to be easy to judge at face value, so here is the plain status as o
 - **The 178 listings.** These are real Al Dhafra businesses: 151 local ones, plus hotels, chains and attractions nearby. We compiled the details on 14 December 2026 from each business's public Google Maps listing and, where it has one, its own website. Each listing links to its Google Maps page so you can check it.
 - **Listings come from public sources.** Owner confirmation is the next step. Until then the app labels each listing "Not yet confirmed" and lets the owner confirm, update or remove it.
 - **Photos respect the owners.** A business's own photo is shown only once it agrees. Until then the app shows a freely licensed photo of what the place offers, credited on its page.
-- **AI search works.** Ask in plain words, in English or Arabic, and Claude picks the matching businesses and explains each one in both languages. We tested it on 19 December 2026 with the code in this repository. To use it when you run the app yourself, add an Anthropic API key (see [Run it](#run-it)).
+- **AI search works.** Ask in plain words, in English or Arabic, and Claude picks the matching businesses and explains each one in both languages. It is live at https://hayyak-dhafra.expo.app/ (tested on 19 December 2026). To use it when you run the app yourself, add an Anthropic API key (see [Run it](#run-it)).
 - **Search, categories, open-now status and distances.** These are computed from the listing data, in UAE time.
 - **The order sheet.** It writes a real WhatsApp message in Arabic (with an English copy for English speakers) and opens WhatsApp with the business's published number.
 - **Counting.** Every search, listing view, WhatsApp chat and call is recorded and shown on the Impact screen.
@@ -37,7 +37,8 @@ We want this to be easy to judge at face value, so here is the plain status as o
 **Not yet real, or limited**
 
 - **No orders have gone through Hayyak yet.** The Impact screen starts from zero. We chose not to fill it with sample numbers.
-- **There is no hosted copy of the app at the time of writing.** Run it locally as described below. Without keys it serves the 178 listings from memory, and counts reset when the server restarts. With Supabase keys it reads and writes the real database.
+- **The live site is a web demo.** Hayyak is built as a mobile app; the website shows it inside a phone frame so it is quick to try. It reads the 178 listings from our Supabase database and records searches and contacts there.
+- **Running it yourself without keys** serves the 178 listings from memory, and counts reset when the server restarts. With Supabase keys it reads and writes a real database.
 - **Running the AI locally needs your own Anthropic API key.** The key is a server secret, so it is not in the repository. Without one, the Ask screen still works using keyword search, and the response says which was used (`"mode": "ai"` or `"mode": "keyword"`). The AI admin tool that drafts a listing from pasted text needs the key too.
 - **WhatsApp is offered for every published mobile number.** Some of those numbers may not be on WhatsApp. The order sheet offers "Call instead" with the number for that case, and landline-only businesses get a Call button.
 - **The demo video and social videos** are animated films built from real app screens, with a generated voiceover (ElevenLabs).

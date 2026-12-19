@@ -28,7 +28,8 @@ img { -webkit-user-drag: none; user-select: none; }
 
 /* Wide screens: present the app as a phone on a warm stage, with a short introduction beside it. */
 @media (min-width: 900px) {
-  :root { --app-h: min(880px, calc(100dvh - 72px)); }
+  /* iPhone proportions (393 x 852). On a short window the whole phone gets smaller instead of squat. */
+  :root { --frame-h: min(852px, calc(100dvh - 72px)); --app-h: calc(var(--frame-h) - 50px); }
   #stage {
     flex-direction: row; align-items: center; justify-content: center; gap: clamp(48px, 7vw, 112px); padding: 36px;
     background:
@@ -38,10 +39,16 @@ img { -webkit-user-drag: none; user-select: none; }
   }
   #stage-aside { display: flex; }
   #app-frame {
-    flex: none; width: 412px; height: var(--app-h); border-radius: 54px; overflow: hidden; isolation: isolate;
+    flex: none; width: auto; height: var(--frame-h); aspect-ratio: 393 / 852; border-radius: 56px; overflow: hidden; isolation: isolate;
+    /* Room for the status area, as on a real phone, so nothing sits in the rounded corners. */
+    padding-top: 50px; background: #ECE8E2;
     box-shadow:
       0 0 0 11px #17140F, 0 0 0 12.5px #4A4136,
       0 60px 100px -34px rgba(23, 20, 15, 0.55), 0 34px 60px -34px rgba(232, 103, 126, 0.4);
+  }
+  #app-frame::before {
+    content: ""; position: absolute; z-index: 5; top: 12px; left: 50%; width: 112px; height: 32px; margin-left: -56px;
+    border-radius: 18px; background: #0B0907;
   }
 }
 
@@ -50,7 +57,8 @@ img { -webkit-user-drag: none; user-select: none; }
   html[data-wide] { --app-h: 100dvh; }
   html[data-wide] #stage { flex-direction: column; align-items: stretch; gap: 0; padding: 0; background: #ECE8E2; }
   html[data-wide] #stage-aside { display: none; }
-  html[data-wide] #app-frame { flex: 1; width: 100%; height: auto; border-radius: 0; box-shadow: none; }
+  html[data-wide] #app-frame { flex: 1; width: 100%; height: auto; aspect-ratio: auto; padding-top: 0; border-radius: 0; box-shadow: none; }
+  html[data-wide] #app-frame::before { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -7,7 +7,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { markLive } from '@/components/motion';
 import { OrderSheetHost } from '@/components/order-sheet';
-import { StageAside } from '@/components/stage';
+import { StageAside, WebDemoGate } from '@/components/stage';
 import { ToastHost } from '@/components/toast-host';
 import { FONT_ASSETS } from '@/constants/fonts';
 import { G } from '@/constants/theme';
@@ -44,6 +44,7 @@ export default function RootLayout() {
               <OrderSheetHost />
               <ToastHost />
             </View>
+            <WebDemoGate />
           </View>
         </SavedProvider>
       </I18nProvider>

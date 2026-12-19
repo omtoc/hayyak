@@ -1,9 +1,9 @@
-import { Platform, StyleSheet, View } from 'react-native';
+import { useState } from 'react';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
 
 import { G } from '@/constants/theme';
 import { useI18n } from '@/lib/i18n';
-import { Icon, WhatsAppGlyph, type IconName } from './icons';
-import { LangToggle, Logo, T } from './ui';
+import { Logo, T } from './ui';
 
 /**
  * Wide-screen introduction shown beside the phone frame.
@@ -12,46 +12,43 @@ import { LangToggle, Logo, T } from './ui';
  */
 function Aside() {
   const { t, isRTL } = useI18n();
-  const points: [IconName | 'wa', string][] = [
-    ['chat-circle-dots', t.stagePointAsk],
-    ['seal-check', t.stagePointLocal],
-    ['wa', t.stagePointOrder],
-  ];
   return (
     <View nativeID="stage-aside" style={[styles.aside, { direction: isRTL ? 'rtl' : 'ltr' }]}>
       <Logo size={46} />
-      <T w={700} style={[styles.title, isRTL && styles.titleAr]}>{t.stageTitle}</T>
-      <T size={18} color={G.muted} style={{ lineHeight: isRTL ? 32 : 28 }}>{t.tagline}</T>
-      <View style={styles.points}>
-        {points.map(([icon, text]) => (
-          <View key={text} style={styles.point}>
-            <View style={styles.pointIcon}>
-              {icon === 'wa' ? <WhatsAppGlyph size={20} color={G.ink} /> : <Icon name={icon} size={22} color={G.ink} />}
-            </View>
-            <T w={500} size={16} style={{ flex: 1 }}>{text}</T>
-          </View>
-        ))}
-      </View>
-      <View style={styles.foot}>
-        <LangToggle />
-        <View style={styles.hint}>
-          <Icon name="device-mobile" size={18} color={G.muted} />
-          <T size={14} color={G.muted} style={{ flex: 1 }}>{t.stageHint}</T>
-        </View>
-      </View>
+      <T w={700} style={[styles.title, isRTL && styles.titleAr]}>{t.stageDemoHeading}</T>
+      <T size={18} color={G.muted} style={{ lineHeight: isRTL ? 32 : 28 }}>{t.gateBody}</T>
     </View>
   );
 }
 
 export const StageAside = Platform.OS === 'web' ? Aside : () => null;
 
+/** Shown once over the whole page on the web: this is a demo, the native app is the real experience. */
+function Gate() {
+  const { t, isRTL } = useI18n();
+  const [open, setOpen] = useState(true);
+  if (!open) return null;
+  return (
+    <View style={[StyleSheet.absoluteFill, styles.gate, { direction: isRTL ? 'rtl' : 'ltr' }]} accessibilityViewIsModal>
+      <View style={styles.gateCard}>
+        <Logo size={34} />
+        <T w={700} size={26} style={{ marginTop: 10, lineHeight: isRTL ? 42 : 32 }}>{t.stageDemoTitle}</T>
+        <T size={16} color={G.muted} style={{ lineHeight: isRTL ? 30 : 24 }}>{t.gateBody}</T>
+        <Pressable accessibilityRole="button" onPress={() => setOpen(false)} style={styles.gateButton}>
+          <T w={700} size={16} color="#fff">{t.gateButton}</T>
+        </Pressable>
+      </View>
+    </View>
+  );
+}
+
+export const WebDemoGate = Platform.OS === 'web' ? Gate : () => null;
+
 const styles = StyleSheet.create({
   aside: { width: 440, maxWidth: '44%', gap: 22 },
   title: { fontSize: 54, lineHeight: 56, letterSpacing: -2.2, marginTop: 14 },
   titleAr: { lineHeight: 78, letterSpacing: 0 },
-  points: { gap: 14, marginTop: 6 },
-  point: { flexDirection: 'row', alignItems: 'center', gap: 14 },
-  pointIcon: { width: 46, height: 46, borderRadius: 23, backgroundColor: G.card, alignItems: 'center', justifyContent: 'center' },
-  foot: { flexDirection: 'row', alignItems: 'center', gap: 14, marginTop: 10 },
-  hint: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8 },
+  gate: { zIndex: 1000, alignItems: 'center', justifyContent: 'center', padding: 24, backgroundColor: 'rgba(23,20,15,0.72)' },
+  gateCard: { width: '100%', maxWidth: 440, gap: 14, padding: 28, borderRadius: 28, backgroundColor: G.bg, alignItems: 'flex-start' },
+  gateButton: { alignSelf: 'stretch', alignItems: 'center', paddingVertical: 16, borderRadius: 999, backgroundColor: G.ink, marginTop: 6 },
 });
