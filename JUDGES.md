@@ -25,6 +25,8 @@ We want this to be easy to judge at face value, so here is the plain status as o
 
 - **The app.** One codebase runs on the web, iOS and Android. Every screen in the demo video is the real app, not a mock-up.
 - **The 178 listings.** These are real Al Dhafra businesses: 151 local ones, plus hotels, chains and attractions nearby. We compiled the details on 14 December 2026 from each business's public Google Maps listing and, where it has one, its own website. Each listing links to its Google Maps page so you can check it.
+- **Listings come from public sources.** Owner confirmation is the next step. Until then the app labels each listing "Not yet confirmed" and lets the owner confirm, update or remove it.
+- **Photos respect the owners.** A business's own photo is shown only once it agrees. Until then the app shows a freely licensed photo of what the place offers, credited on its page.
 - **Search, categories, open-now status and distances.** These are computed from the listing data, in UAE time.
 - **The order sheet.** It writes a real WhatsApp message in Arabic (with an English copy for English speakers) and opens WhatsApp with the business's published number.
 - **Counting.** Every search, listing view, WhatsApp chat and call is recorded and shown on the Impact screen.
@@ -33,11 +35,9 @@ We want this to be easy to judge at face value, so here is the plain status as o
 
 **Not yet real, or limited**
 
-- **No business has confirmed its listing yet.** The details come from public sources. The app says so on every listing ("Not yet confirmed") and offers the owner a way to confirm, update or remove it.
 - **No orders have gone through Hayyak yet.** The Impact screen starts from zero. We chose not to fill it with sample numbers.
 - **There is no hosted copy of the app at the time of writing.** Run it locally as described below. Without keys it serves the 178 listings from memory, and counts reset when the server restarts. With Supabase keys it reads and writes the real database.
 - **AI search needs an Anthropic API key.** Without one, the Ask screen uses keyword search instead, and the response says which was used (`"mode": "ai"` or `"mode": "keyword"`). The AI admin tool that drafts a listing from pasted text also needs the key.
-- **Business photos.** Where a business has its own photos on Google Maps, we store the best one but do not show it until the business gives permission. Until then the app shows a freely licensed photo of what the place offers, credited on its page.
 - **The demo video and social videos** are animated films built from real app screens, with a generated voiceover (ElevenLabs).
 - **No partnership is claimed.** We have not yet had a business or organisation confirm a collaboration.
 
