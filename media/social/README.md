@@ -1,6 +1,6 @@
 # Social videos
 
-Five versions of one 15-second video (1080×1920, 60 fps, with music). Each opens with a different hook; the rest is the same app demo and ends on "Join the waitlist".
+Five versions of one 15-second video (1080×1920, 60 fps), with voiceover and music. The voice script is in `voiceover.md`. Each opens with a different hook; the rest is the same app demo and ends on "Join the waitlist".
 
 | File | Hook | Link for its ad |
 |---|---|---|

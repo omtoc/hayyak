@@ -12,6 +12,7 @@
 
 ## Social videos (`social/`) and the waitlist page (`docs/`)
 
+- Voiceover: generated with ElevenLabs, placed on each scene by `source/vo-mix.py`.
 - Music and sound effects: original, synthesised by `source/sound-hook.mjs`.
 - App screens: the real Hayyak production web build.
 - Chicken over rice (hook 3): Miansari66, CC0, via Wikimedia Commons (cropped).
