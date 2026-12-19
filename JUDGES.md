@@ -38,6 +38,7 @@ We want this to be easy to judge at face value, so here is the plain status as o
 - **No orders have gone through Hayyak yet.** The Impact screen starts from zero. We chose not to fill it with sample numbers.
 - **There is no hosted copy of the app at the time of writing.** Run it locally as described below. Without keys it serves the 178 listings from memory, and counts reset when the server restarts. With Supabase keys it reads and writes the real database.
 - **AI search needs an Anthropic API key.** Without one, the Ask screen uses keyword search instead, and the response says which was used (`"mode": "ai"` or `"mode": "keyword"`). The AI admin tool that drafts a listing from pasted text also needs the key.
+- **WhatsApp is offered for every published mobile number.** Some of those numbers may not be on WhatsApp. The order sheet offers "Call instead" with the number for that case, and landline-only businesses get a Call button.
 - **The demo video and social videos** are animated films built from real app screens, with a generated voiceover (ElevenLabs).
 - **No partnership is claimed.** We have not yet had a business or organisation confirm a collaboration.
 
@@ -121,6 +122,14 @@ Built with Expo SDK 58, Expo Router, React Native Web, Supabase Postgres and Cla
 - **Honest by default.** Unconfirmed listings are labelled, owners can ask for changes or removal, and a business's own photo stays on the server until it gives permission.
 - **Impact is measured, not estimated.** Every chat and call is counted per business, so the claim "Hayyak brings local businesses customers" can be checked with real numbers.
 - **Built for weak signal.** The listings are saved on the device, so the app opens at a desert camp with no coverage.
+
+## What comes next
+
+Between now and the final event we plan to:
+
+- **Run an awareness campaign** to bring visitors onto the waitlist at https://hayyak.one/, using the social videos in [`media/social/`](media/social).
+- **Publish Hayyak on the App Store and Google Play**, so visitors can install it before they travel.
+- **Confirm listings with the owners**, starting with the businesses nearest the festival.
 
 ## How we built it
 
